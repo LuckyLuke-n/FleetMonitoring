@@ -1,6 +1,6 @@
-package agent
+package fleetmonitoring.monitor
 
 object Main {
   def main(args: Array[String]): Unit =
-    println("agent")
+    println("monitor")
 }
