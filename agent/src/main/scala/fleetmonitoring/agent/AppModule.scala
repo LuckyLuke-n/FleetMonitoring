@@ -1,15 +1,11 @@
 package fleetmonitoring.agent
 
-import com.google.inject.{AbstractModule, Scopes}
+import com.softwaremill.macwire.wire
 import fleetmonitoring.agent.services.{MetricCollector, SystemMetricCollector}
 
-class AppModule extends AbstractModule {
+class AppModule {
+  // lazy val or val => singleton
+  // def => transient
 
-  override def configure(): Unit = {
-    bind(classOf[MetricCollector])
-      .to(classOf[SystemMetricCollector])
-      .in(Scopes.SINGLETON)
-  }
+  lazy val metricCollector: MetricCollector = wire[SystemMetricCollector]
 }
-
-
