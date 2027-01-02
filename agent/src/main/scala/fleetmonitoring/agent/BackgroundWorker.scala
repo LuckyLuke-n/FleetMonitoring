@@ -41,12 +41,16 @@ final class BackgroundWorker(metricCollector: MetricCollector) {
 
   private def sendMetrics(metrics: HostMetrics): IO[Unit] = {
     println("Sending metrics")
-    println(s"cpu usage: ${metrics.cpuUsage}")
+    logger.info(f"CPU usage: ${metrics.cpuUsage * 100}%.2f%%")
+    logger.info(f"memory usage: ${metrics.ramUsage * 100}%.2f%%")
+    metrics.fileStores.foreach { case (name, usage) =>
+      logger.info(f"file store $name usage: ${usage * 100}%.2f%%")
+    }
     IO.unit
   }
 
   private def sendOsInfo(osInfo: OsInformation): IO[Unit] = {
-    println("Sending metrics")
+    println("Sending os info")
     println(s"hostname: ${osInfo.hostname}")
     IO.unit
   }
