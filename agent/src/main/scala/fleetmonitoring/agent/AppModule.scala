@@ -8,4 +8,5 @@ class AppModule {
   // def => transient
 
   lazy val metricCollector: MetricCollector = wire[SystemMetricCollector]
+  lazy val backgroundWorker: BackgroundWorker = wire[BackgroundWorker]
 }
